@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ethiopia | WDD 131 | Henok Markos</title>
+
+    <meta name="description" content="Discover Ethiopia, its beautiful landscapes, culture, history, and weather.">
+    <meta name="author" content="Henok Markos">
+
+    <link rel="stylesheet" href="styles/place.css">
+    <script src="scripts/place.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Ethiopia</h1>
+    </header>
+
+    <main>
+        <div class="hero">
+            <picture>
+                <source srcset="images/ethiopia-large.webp" media="(min-width: 768px)">
+                <img src="images/ethiopia-small.webp" alt="Beautiful landscape of Ethiopia">
+            </picture>
+        </div>
+
+        <section class="country-info">
+            <h2>About Ethiopia</h2>
+            <div class="info-content">
+                <p><strong>Area:</strong> 1,104,300 km²</p>
+                <p><strong>Population:</strong> Approximately 135 million</p>
+                <p><strong>Capital:</strong> Addis Ababa</p>
+                <p><strong>Language:</strong> Amharic and other regional languages</p>
+                <p><strong>Currency:</strong> Ethiopian Birr (ETB)</p>
+                <p><strong>Continent:</strong> Africa</p>
+            </div>
+        </section>
+
+        <section class="weather">
+            <h2>Weather</h2>
+
+            <img class="weather-icon" src="images/weather.svg" alt="Partly cloudy">
+
+            <div class="weather-content">
+                <p><strong>Conditions:</strong> Partly Cloudy</p>
+                <p><strong>Temperature:</strong> 20 °C</p>
+                <p><strong>Wind Speed:</strong> 10 km/h</p>
+                <p><strong>Wind Chill:</strong> <span id="windchill">Calculating...</span></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© <span id="currentyear"></span> 🎉 Henok Markos 🎉 Ethiopia</p>
+        <p>Last Modified: <span id="lastmodified"></span></p>
+    </footer>
+</body>
+
+</html>
