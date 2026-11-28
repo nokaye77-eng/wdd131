@@ -1,7 +1,12 @@
 ```javascript
 // ==========================================
-// 1. ARRAY OF TEMPLE OBJECTS
+// WDD 131 - Filtered Temples
+// Enhancement: Dynamically generate temple cards,
+// filter temples by age and area, and use native lazy loading.
 // ==========================================
+
+
+// 1. ARRAY OF TEMPLE OBJECTS
 
 const temples = [
     {
@@ -77,12 +82,14 @@ const temples = [
 ];
 
 
-// ==========================================
-// 2. HAMBURGER MENU
-// ==========================================
+// 2. SELECT HTML ELEMENTS
 
 const menuButton = document.querySelector("#menu-button");
 const navigation = document.querySelector("#navigation");
+const templesContainer = document.querySelector("#temples-container");
+
+
+// 3. HAMBURGER MENU
 
 menuButton.addEventListener("click", () => {
 
@@ -98,19 +105,18 @@ menuButton.addEventListener("click", () => {
         "aria-label",
         isOpen ? "Close navigation menu" : "Open navigation menu"
     );
+
 });
 
 
-// ==========================================
-// 3. DISPLAY TEMPLE CARDS
-// ==========================================
-
-const templesContainer = document.querySelector("#temples-container");
+// 4. DISPLAY TEMPLE CARDS
 
 function displayTemples(templeList) {
 
+    // Clear previous temple cards
     templesContainer.innerHTML = "";
 
+    // Create a card for each temple
     templeList.forEach((temple) => {
 
         const templeCard = document.createElement("article");
@@ -128,7 +134,7 @@ function displayTemples(templeList) {
 
             <img
                 src="${temple.imageUrl}"
-                alt="${temple.templeName}"
+                alt="${temple.templeName} temple"
                 loading="lazy"
                 width="400"
                 height="250"
@@ -138,23 +144,13 @@ function displayTemples(templeList) {
         templesContainer.appendChild(templeCard);
 
     });
+
 }
 
 
-// ==========================================
-// 4. NAVIGATION FILTERS
-// ==========================================
+// 5. HOME FILTER
 
-const homeLink = document.querySelector("#home");
-const oldLink = document.querySelector("#old");
-const newLink = document.querySelector("#new");
-const largeLink = document.querySelector("#large");
-const smallLink = document.querySelector("#small");
-
-
-// HOME: Display all temples
-
-homeLink.addEventListener("click", (event) => {
+document.querySelector("#home").addEventListener("click", (event) => {
 
     event.preventDefault();
 
@@ -163,9 +159,9 @@ homeLink.addEventListener("click", (event) => {
 });
 
 
-// OLD: Temples dedicated before 1900
+// 6. OLD FILTER: Before 1900
 
-oldLink.addEventListener("click", (event) => {
+document.querySelector("#old").addEventListener("click", (event) => {
 
     event.preventDefault();
 
@@ -182,9 +178,9 @@ oldLink.addEventListener("click", (event) => {
 });
 
 
-// NEW: Temples dedicated after 2000
+// 7. NEW FILTER: After 2000
 
-newLink.addEventListener("click", (event) => {
+document.querySelector("#new").addEventListener("click", (event) => {
 
     event.preventDefault();
 
@@ -201,9 +197,9 @@ newLink.addEventListener("click", (event) => {
 });
 
 
-// LARGE: Temples larger than 90,000 square feet
+// 8. LARGE FILTER: Larger than 90,000 square feet
 
-largeLink.addEventListener("click", (event) => {
+document.querySelector("#large").addEventListener("click", (event) => {
 
     event.preventDefault();
 
@@ -218,9 +214,9 @@ largeLink.addEventListener("click", (event) => {
 });
 
 
-// SMALL: Temples smaller than 10,000 square feet
+// 9. SMALL FILTER: Smaller than 10,000 square feet
 
-smallLink.addEventListener("click", (event) => {
+document.querySelector("#small").addEventListener("click", (event) => {
 
     event.preventDefault();
 
@@ -235,9 +231,7 @@ smallLink.addEventListener("click", (event) => {
 });
 
 
-// ==========================================
-// 5. DISPLAY ALL TEMPLES WHEN PAGE LOADS
-// ==========================================
+// 10. DISPLAY ALL TEMPLES WHEN THE PAGE LOADS
 
 displayTemples(temples);
 ```
