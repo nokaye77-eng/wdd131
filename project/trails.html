@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse Ethiopian coffee spots, ceremonies and growing regions, and save your favorites.">
+    <title>Addis Coffee Trails | Trails</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <script src="scripts/trails.js" defer></script>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">Addis Coffee Trails</a>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="trails.html" aria-current="page">Trails</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h1>Coffee Trails</h1>
+            <p>Choose a category to explore coffee spots, ceremonies and growing regions. Save your favorites to keep them on this device.</p>
+        </section>
+
+        <section class="trail-tools">
+            <h2 class="visually-hidden">Filter trails</h2>
+            <label for="category-filter">Show category</label>
+            <select id="category-filter" name="category-filter">
+                <option value="all">All trails</option>
+                <option value="ceremony">Ceremonies</option>
+                <option value="cafe">Cafes</option>
+                <option value="region">Growing regions</option>
+            </select>
+            <p id="trail-count" aria-live="polite"></p>
+        </section>
+
+        <section class="trail-list">
+            <h2 class="visually-hidden">Trail results</h2>
+            <div id="trail-grid" class="cards"></div>
+        </section>
+
+        <section class="favorites">
+            <h2>Your Favorites</h2>
+            <ul id="favorites-list"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Addis Coffee Trails</p>
+        <p><a href="references.html">References</a></p>
+    </footer>
+</body>
+</html>
